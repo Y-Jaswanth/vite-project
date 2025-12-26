@@ -1,0 +1,676 @@
+
+
+/* 🌐 Base Styles */
+html,body, #root{
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f5f5f5;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ========================= NAVBAR ========================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #4b79a1, #283e51);
+  color: white;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease-in-out;
+  flex-wrap: wrap;
+}
+
+.nav-logo {
+  font-size: 20px;
+  display: flex;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  text-decoration: underline;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.search-group {
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #ccc;
+}
+
+.search-input {
+  flex: 1;
+  padding: 8px 10px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #333;
+  background: transparent;
+}
+
+.search-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.search-btn:hover {
+  background: #005ecb;
+}
+
+/* Adjust for side layout */
+.layout-side .search-group {
+  width: 100%;
+  margin-top: 10px;
+}
+.btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: #005ecb;
+}
+
+.btn.secondary {
+  background: white;
+  color: #007bff;
+  border: 1px solid #007bff;
+}
+
+/* ========================= LAYOUT ========================= */
+.layout {
+  display: flex;
+  width: 100%;
+  flex: 1;
+  min-height: calc(100vh - 60px);
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+/* ========================= SIDENAV ========================= */
+.sidenav {
+  background: #fff;
+  padding: 15px;
+  border-right: 1px solid #eee;
+  width: 220px;
+  position: sticky;
+  top: 60px;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  transition: all 0.3s ease-in-out;
+}
+
+/* ========================= CONTENT AREA ========================= */
+/* Make the main content area fill the entire viewport */
+.home {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  background-color: #fff; /* Full white background */
+  min-height: calc(100vh - 60px);
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+/* Hero section should fill width */
+.hero {
+  width: 100%; /* Full width */
+  flex: 1; /* Take available height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  margin: 0; /* Remove any default margin */
+}
+
+
+/* Optional: Make widgets grid fill space */
+.widgets-grid {
+  width: 100%;
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.widget {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.widget:hover {
+  transform: translateY(-3px);
+}
+
+/* ========================= LAYOUT MODES ========================= */
+.layout-side .navbar {
+  flex-direction: column;
+  align-items: flex-start;
+  width: 240px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+.layout-side .nav-right {
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.layout-side .layout {
+  flex-direction: row;
+}
+
+.layout-top .navbar {
+  flex-direction: row;
+}
+
+/*=======================Notification===========================*/
+
+.notification-container {
+  position: relative;
+  display: inline-block;
+  margin-left: 20px;
+}
+
+.bell-icon {
+  font-size: 24px;
+  cursor: pointer;
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: red;
+  color: white;
+  border-radius: 50%;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.notification-popup {
+  position: absolute;
+  top: 35px;
+  right: 0;
+  background: white;
+  border: 1px solid #ccc;
+  width: 250px;
+  max-height: 300px;
+  overflow-y: auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+}
+
+.notification-item {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.notification-item strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.notification-popup {
+  position: absolute;
+  top: 35px;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  width: 250px;
+  max-height: 300px;
+  overflow-y: auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+  color: #333; /* ✅ Ensure text is visible */
+  font-size: 14px;
+}
+
+.notification-item {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notification-item strong {
+  font-weight: bold;
+  color: #000; /* ✅ Make title visible */
+}
+
+.notification-item p {
+  margin: 0;
+  color: #555; /* ✅ Make message visible */
+}
+
+/* ========================= RESPONSIVE ========================= */
+@media (max-width: 1024px) {
+  .sidenav {
+    width: 180px;
+  }
+
+  .search-input {
+    width: 120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidenav {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-top: 1px solid #eee;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    background: #007bff;
+    padding: 10px 0;
+  }
+
+  .nav-item {
+    padding: 8px;
+    text-align: center;
+  }
+
+  .nav-right {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  .navbar {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-logo {
+    font-size: 18px;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  .widgets-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ========================= SIDE LAYOUT NAVBAR FIX ========================= */
+.layout-side .navbar {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 240px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  padding: 20px;
+  background: linear-gradient(135deg, #4b79a1, #283e51);
+}
+
+.layout-side .nav-links {
+  display: flex;
+  flex-direction: column; /* 👈 stack vertically */
+  gap: 10px;
+  width: 100%;
+  margin-top: 20px;
+  padding: 0;
+}
+
+.layout-side .nav-item {
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.layout-side .nav-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.layout-side .nav-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.layout-side .search-input {
+  width: 100%;
+}
+
+.layout-side .search-btn {
+  width: 100%;
+}
+
+
+/* ===== Profile Menu ===== */
+.profile-container {
+  position: relative;
+  display: inline-block;
+  margin-left: 16px;
+}
+
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: #fff; /* matches your gradient navbar text */
+  cursor: pointer;
+  font-weight: 500;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.profile-trigger:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.profile-trigger .welcome-text {
+  font-size: 14px;
+}
+
+.profile-trigger .avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-trigger .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-fallback {
+  color: #283e51; /* contrast with your navbar gradient */
+  font-weight: 600;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  width: 200px;
+  background: #fff;
+  color: #333;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.profile-header {
+  padding: 10px 12px;
+  font-size: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.profile-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  transition: background 0.15s ease;
+}
+
+.profile-item:hover {
+  background: #f7f7f9;
+}
+
+.profile-item svg {
+  flex-shrink: 0;
+}
+
+.profile-separator {
+  height: 1px;
+  background: #f0f0f0;
+  margin: 4px 0;
+}
+
+.profile-item.danger {
+  color: #cc1f1f;
+}
+
+.profile-item.danger:hover {
+  background: #fff1f1;
+}
+
+/* Responsive cleanup to keep layout tidy */
+@media (max-width: 768px) {
+  .profile-trigger .welcome-text {
+    display: none; /* keep just the avatar on narrow screens */
+  }
+}
+
+/* Side layout variant: stack neatly */
+.layout-side .profile-container {
+  width: 100%;
+  margin-left: 0;
+}
+.layout-side .profile-trigger {
+  width: 100%;
+  justify-content: space-between;
+}
+.layout-side .profile-dropdown {
+  right: auto;
+  left: 0;
+}
+
+
+
+/* Top navbar row: world clock (left) + controls (right) in one line */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #4b79a1, #283e51);
+  color: white;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease-in-out;
+
+  /* force single-line behavior */
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+
+/* World clock container: allow it to take the remaining width and shrink */
+.world-clock {
+  flex: 1 1 auto;
+  min-width: 0;          /* important: allows shrinking within a flex row */
+  display: flex;
+  align-items: center;
+  gap: 18px;             /* spacing between city/time items */
+  overflow: hidden;      /* prevents long content from overflowing visually */
+}
+
+/* Right-side controls (notification + search + buttons) must not wrap */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  white-space: nowrap;   /* keep controls in one line */
+}
+
+/* Notification bell: keep dimensions compact */
+.notification {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+/* Search group: reduce width so controls fit next to world clock */
+.search-group {
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #ccc;
+  width: 100px;          /* adjust as needed (try 170–210px based on space) */
+}
+
+.search-input {
+  flex: 1;
+  padding: 6px 8px;      /* compact padding */
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: #333;
+  background: transparent;
+}
+
+.search-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 6px 10px;     /* compact button */
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.search-btn:hover { background: #005ecb; }
+
+/* Buttons next to search: keep them tight to avoid wrapping */
+.control-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 6px 10px;     /* compact height */
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+/* Links section (Home/About/Contact) shouldn't push the top row */
+.nav-links {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  flex: 0 0 auto;
+}
+
+/* Profile block remains compatible with the single-line layout */
+.profile-container {
+  position: relative;
+  display: inline-block;
+  margin-left: 12px; /* slightly tighter spacing in the row */
+  flex: 0 0 auto;    /* prevent stretching */
+}
+
+/* Responsive safeguard: when space is tight */
+@media (max-width: 992px) {
+  .search-group { width: 160px; }          /* reduce search width */
+  .world-clock { gap: 12px; }              /* tighter spacing between cities */
+  .control-btn { padding: 5px 9px; font-size: 12px; }
+}
+
+/* Extra small screens fallback: allow wrapping only then */
+@media (max-width: 640px) {
+  .navbar { flex-wrap: wrap; }             /* let rows stack gracefully */
+  .nav-right { order: 2; width: 100%; justify-content: flex-start; }
+  .world-clock { order: 1; width: 100%; }
+}
+
